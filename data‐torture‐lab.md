@@ -1,5 +1,3 @@
-Welcome to the data-torture-lab wiki!
-
 # 📘 My Projects
 
 Welcome to my project documentation hub. Here are some of the completed projects I've worked on, primarily using **Snowflake** and **Python**:
