@@ -16,6 +16,10 @@ The workflow runs on every push event to specific files in the main repository. 
 4. Copying updated files from the source to the target repository.
 5. Committing and pushing changes to the target repository.
 
+The workflow file is stored at:
+
+`.github/workflows/sync-readme-to-wiki.yml`
+
 ## Requirements
 
 - A GitHub Personal Access Token with repository permissions stored as a secret.
