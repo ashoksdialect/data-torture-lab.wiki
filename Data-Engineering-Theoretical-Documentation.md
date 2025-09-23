@@ -1,6 +1,4 @@
-# Data Engineer - Data Warehousing Complete Package
-
-## Complete Guide with 90+ Questions and Detailed Answers
+# Data Engineering - Complete Package
 
 ---
 
