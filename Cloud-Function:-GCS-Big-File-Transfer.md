@@ -31,7 +31,7 @@ inbound-src-file-receiver/src/
         |     big-file-archival-bucket/bigfiles/
         |
         └── Logs actions in Cloud Logging
-
+```
 ---
 
 ## Features
