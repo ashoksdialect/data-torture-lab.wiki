@@ -85,12 +85,12 @@ The full Cloud Function code is available in the repository:
 
 2. Check **Cloud Logging** for your function:
 
-### Example log for a file > 2MB
+   - Example log for a file > 2MB
 ```
 Copied src/file1.txt to big-file-archival-bucket/bigfiles/file1.txt
 ```
 
-### Example log for a file ≤ 2MB
+   - Example log for a file ≤ 2MB
 ```
 File Size <= 2MB, no action required
 ```
