@@ -16,10 +16,13 @@ The function is triggered via **Eventarc** whenever a new object is finalized in
 
 ## Architecture
 
+```text
 inbound-src-file-receiver/src/
         |
+        ▼
 [Eventarc Trigger: gcs-big-file-transfer-cfn-trigger]
         |
+        ▼
 [cfn-gcs-big-file-transfer Cloud Function]
         |
         ├── Checks file size (> 2MB)
@@ -28,6 +31,7 @@ inbound-src-file-receiver/src/
         |     big-file-archival-bucket/bigfiles/
         |
         └── Logs actions in Cloud Logging
+
 ---
 
 ## Features
