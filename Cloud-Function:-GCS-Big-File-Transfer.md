@@ -1,4 +1,3 @@
-# Cloud Function: GCS Big File Transfer
 
 **Function Name:** `cfn-gcs-big-file-transfer`  
 **Trigger Name:** `gcs-big-file-transfer-cfn-trigger`  
@@ -19,10 +18,8 @@ The function is triggered via **Eventarc** whenever a new object is finalized in
 
 inbound-src-file-receiver/src/
         |
-        ▼
 [Eventarc Trigger: gcs-big-file-transfer-cfn-trigger]
         |
-        ▼
 [cfn-gcs-big-file-transfer Cloud Function]
         |
         ├── Checks file size (> 2MB)
