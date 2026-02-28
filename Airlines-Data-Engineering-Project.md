@@ -61,15 +61,4 @@ The project dataset consists of the following key tables:
 - Explore tables using SQL for business intelligence and reporting.
 - Extend pipeline with real-time streaming or ML models for predictive insights.
 
----
 
-## Contributors
-
-- Your Name(s)
-- Contact information (optional)
-
----
-
-## License
-
-Specify your project license if applicable.
