@@ -34,30 +34,30 @@ The data model is designed around real airline operational realities:
 
 The dataset supports five advanced analytical scenarios designed to reflect real-world airline operations.
 
-1. Missed Connection Detection
+**Missed Connection Detection:**
 
 Passengers traveling on multi-leg journeys may miss their second flight if the first leg is delayed beyond the layover window.
 This use case analyzes arrival delays, scheduled departure gaps, and journey groupings to identify passengers who require rebooking or compensation.
 It simulates real-world disruption management systems.
 
-2. Overbooking Conflict Resolution
+**Overbooking Conflict Resolution:**
 
 Airlines often oversell flights assuming some passengers will not show up.
 This scenario compares aircraft capacity against confirmed bookings and uses loyalty priority scoring to determine boarding order.
 It models the balance between revenue optimization and customer-tier prioritization.
 
-3. Delay Propagation Analysis
+**Delay Propagation Analysis:**
 
 When an aircraft is delayed on one route, the delay can cascade into its next scheduled flight.
 By tracking aircraft registration across flights and analyzing turnaround windows, this use case models operational efficiency and downstream delay impact.
 
-4. High-Value Passenger Risk Detection
+**High-Value Passenger Risk Detection**
 
 Not all passengers contribute equally to revenue.
 This scenario identifies premium-tier frequent flyers and analyzes their cancellation behavior to detect churn risk.
 It supports strategic retention and loyalty management initiatives.
 
-5. Route-Level Performance Evaluation
+**Route-Level Performance Evaluation**
 
 Flights may operate at full capacity but still underperform financially due to refunds, rebookings, or denied boarding compensation.
 This scenario aggregates ticket revenue, subtracts refund exposure, and evaluates operational risk to assess route profitability.
