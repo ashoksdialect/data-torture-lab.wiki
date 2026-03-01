@@ -1,12 +1,12 @@
 ## BigQuery-Based Analytical Simulation
 
-### Project Overview
+## Project Overview
 
 This project simulates a real-world airline data platform built using Google BigQuery. It is designed to represent how a production-grade data warehouse supports operational analytics, revenue optimization, passenger intelligence, and disruption management.
 
 Rather than building a simple dataset for basic SQL queries, this project models realistic airline operational behavior such as missed connections, overbooking conflicts, delay propagation, passenger loyalty prioritization, and route-level performance analysis.
 
-### Architectural Design
+## Architectural Design
 
 The dataset is structured to reflect a layered data warehouse approach. Raw operational data is represented through relational tables that capture flight schedules, passenger profiles, bookings, and historical flight status events.
 
@@ -20,7 +20,7 @@ The core dataset (etl_db) contains five primary tables:
 
 Each table is intentionally structured to support advanced analytical use cases across operational, commercial, and customer-experience dimensions.
 
-### Data Model Philosophy
+## Data Model Philosophy
 
 The data model is designed around real airline operational realities:
 
@@ -30,23 +30,23 @@ The data model is designed around real airline operational realities:
 * Loyalty tiers influence operational decisions.
 * Operational disruptions can cascade across routes.
 
-### Business Use Cases Modeled
+## Business Use Cases Modeled
 
 The dataset supports five advanced analytical scenarios designed to reflect real-world airline operations.
 
-**Missed Connection Detection:**
+**Missed Connection Detection**
 
 Passengers traveling on multi-leg journeys may miss their second flight if the first leg is delayed beyond the layover window.
 This use case analyzes arrival delays, scheduled departure gaps, and journey groupings to identify passengers who require rebooking or compensation.
 It simulates real-world disruption management systems.
 
-**Overbooking Conflict Resolution:**
+**Overbooking Conflict Resolution**
 
 Airlines often oversell flights assuming some passengers will not show up.
 This scenario compares aircraft capacity against confirmed bookings and uses loyalty priority scoring to determine boarding order.
 It models the balance between revenue optimization and customer-tier prioritization.
 
-**Delay Propagation Analysis:**
+**Delay Propagation Analysis**
 
 When an aircraft is delayed on one route, the delay can cascade into its next scheduled flight.
 By tracking aircraft registration across flights and analyzing turnaround windows, this use case models operational efficiency and downstream delay impact.
