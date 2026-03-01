@@ -1,5 +1,3 @@
-## BigQuery-Based Analytical Simulation
-
 ## Project Overview
 
 This project simulates a real-world airline data platform built using Google BigQuery. It is designed to represent how a production-grade data warehouse supports operational analytics, revenue optimization, passenger intelligence, and disruption management.
