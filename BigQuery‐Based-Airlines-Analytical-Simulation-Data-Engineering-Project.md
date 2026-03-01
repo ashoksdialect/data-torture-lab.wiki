@@ -71,4 +71,4 @@ I first defined complex, business-driven scenarios such as missed connections, o
 
 The complete implementation of this project, including table creation scripts, sample data generation, and analytical SQL use cases, is available within the repository under:
 
-data-torture-lab/etl/airlines_project/
+[data-torture-lab/etl/airlines_project/](https://github.com/ashok-rajendran/data-torture-lab/tree/main/etl/airlines_project)
