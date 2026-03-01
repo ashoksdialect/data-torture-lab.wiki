@@ -1,64 +1,75 @@
-## Overview
+BigQuery-Based Analytical Simulation
 
-This project simulates a comprehensive airline booking system dataset and builds a scalable data pipeline for ingestion, storage, and analysis using Databricks Delta Lake.
+Project Overview
 
-The dataset includes realistic flight, booking, passenger, airport, and flight status data covering multiple scenarios such as delays, cancellations, multiple layovers, and passenger behavior.
+This project simulates a real-world airline data platform built using Google BigQuery. It is designed to represent how a production-grade data warehouse supports operational analytics, revenue optimization, passenger intelligence, and disruption management.
 
----
+Rather than building a simple dataset for basic SQL queries, this project models realistic airline operational behavior such as missed connections, overbooking conflicts, delay propagation, passenger loyalty prioritization, and route-level performance analysis.
 
-## Dataset Description
+Architectural Design
 
-The project dataset consists of the following key tables:
+The dataset is structured to reflect a layered data warehouse approach. Raw operational data is represented through relational tables that capture flight schedules, passenger profiles, bookings, and historical flight status events.
 
-- **airports**: Details of domestic and international airports with geo-location and timezone information.
-- **flights**: Flight schedules including origin, destination, aircraft type, stops, and flight status.
-- **bookings**: Passenger bookings with seat class, ticket prices, payment methods, baggage info, and flight status details.
-- **passengers**: Passenger demographics, frequent flyer status, and travel patterns.
-- **flight_status_history**: Historical status events for flights capturing delays, cancellations, and operational notes.
+The core dataset (etl_db) contains five primary tables:
 
----
+Airports
+Flights
+Passengers
+Bookings
+Flight Status History
 
-## Data Generation
+Each table is intentionally structured to support advanced analytical use cases across operational, commercial, and customer-experience dimensions.
 
-- Synthetic data generation scripts create realistic data for:
-  - 1 million+ bookings
-  - 2000+ flights
-  - 100+ airports
-  - 10,000+ passengers
-- Scenarios include:
-  - Non-stop and multi-leg flights
-  - Delayed, cancelled, and on-time flights
-  - Passenger no-shows and upgrades
-  - Multiple layovers and weather conditions
+Data Model Philosophy
 
----
+The data model is designed around real airline operational realities:
+Flights may be delayed multiple times before departure.
+Aircraft may be intentionally overbooked.
+Passengers may have multi-leg journeys.
+Loyalty tiers influence operational decisions.
+Operational disruptions can cascade across routes.
 
-## Architecture & Technologies
+Business Use Cases Modeled
 
-- Data stored and managed in **Databricks Delta Lake** for ACID transactions and scalable querying.
-- Data ingestion via **PySpark** scripts that:
-  - Load raw CSVs from data volumes
-  - Convert and write them as Delta tables in a curated schema (`workspace.bronze`)
-- Schema design ensures referential integrity among tables (e.g., `bookings.flight_id` references `flights.flight_id`).
+The dataset supports five advanced analytical scenarios designed to reflect real-world airline operations.
 
----
+1. Missed Connection Detection
 
-## Key Features
+Passengers traveling on multi-leg journeys may miss their second flight if the first leg is delayed beyond the layover window.
+This use case analyzes arrival delays, scheduled departure gaps, and journey groupings to identify passengers who require rebooking or compensation.
+It simulates real-world disruption management systems.
 
-- Handles complex flight and booking scenarios for robust analytics.
-- Enables advanced queries like:
-  - Delay pattern analysis by airport and airline
-  - Frequent flyer behavior and upgrade trends
-  - Real-time flight status tracking via event history
-- Supports incremental data loads with idempotent writes using Delta Lake's ACID properties.
+2. Overbooking Conflict Resolution
 
----
+Airlines often oversell flights assuming some passengers will not show up.
+This scenario compares aircraft capacity against confirmed bookings and uses loyalty priority scoring to determine boarding order.
+It models the balance between revenue optimization and customer-tier prioritization.
 
-## Usage & Next Steps
+3. Delay Propagation Analysis
 
-- Run data generation scripts to populate datasets.
-- Use provided PySpark notebooks to ingest and transform data.
-- Explore tables using SQL for business intelligence and reporting.
-- Extend pipeline with real-time streaming or ML models for predictive insights.
+When an aircraft is delayed on one route, the delay can cascade into its next scheduled flight.
+By tracking aircraft registration across flights and analyzing turnaround windows, this use case models operational efficiency and downstream delay impact.
 
+4. High-Value Passenger Risk Detection
 
+Not all passengers contribute equally to revenue.
+This scenario identifies premium-tier frequent flyers and analyzes their cancellation behavior to detect churn risk.
+It supports strategic retention and loyalty management initiatives.
+
+5. Route-Level Performance Evaluation
+
+Flights may operate at full capacity but still underperform financially due to refunds, rebookings, or denied boarding compensation.
+This scenario aggregates ticket revenue, subtracts refund exposure, and evaluates operational risk to assess route profitability.
+It supports strategic decisions such as pricing adjustments, capacity allocation, and route optimization.
+
+Summary
+
+This project was intentionally designed to simulate realistic airline business scenarios rather than focusing solely on schema creation or basic querying. The objective was to explore how real-world operational challenges can be translated into structured analytical use cases.
+
+I first defined complex, business-driven scenarios such as missed connections, overbooking conflicts, delay propagation, loyalty prioritization, and route-level profitability analysis. I then engineered the data model and crafted sample datasets specifically to support those scenarios.
+
+Repository Structure
+
+The complete implementation of this project, including table creation scripts, sample data generation, and analytical SQL use cases, is available within the repository under:
+
+data-torture-lab/etl/airlines_project/
